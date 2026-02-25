@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEbody Studios — Create. Inspire. Empower.</title>
+<meta name="description" content="NEbody Studios — Trinidad-born creative powerhouse. L.O.W.I.S.H. Family Mafia. Tax Tamer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0A0A;--ink2:#111111;--ink3:#181818;--smoke:#BEB6A8;--dim:#3E3C38;--coral:#E84545;--gold:#E8B84B;--teal:#1BCFB4;--green:#1ABA62;--magenta:#D63384;--white:#F0EAE0;--border:rgba(190,182,168,.09)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--smoke);font-family:'Barlow',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+#cur{position:fixed;width:10px;height:10px;background:var(--teal);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:exclusion;transition:width .2s,height .2s}
+#ring{position:fixed;width:40px;height:40px;border:1px solid rgba(27,207,180,.45);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .4s cubic-bezier(.16,1,.3,1),height .4s cubic-bezier(.16,1,.3,1)}
+body.cg #ring{width:80px;height:80px;border-color:var(--teal)}
+body.cg #cur{width:4px;height:4px}
+#noise{position:fixed;inset:0;z-index:3;opacity:.018;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:nz .5s steps(2) infinite}
+@keyframes nz{0%,100%{transform:translate(0,0)}50%{transform:translate(1%,-1%)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:22px 52px;display:flex;justify-content:space-between;align-items:center}
+nav::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.97) 0%,transparent 100%);pointer-events:none;z-index:-1}
+.nlogo{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;letter-spacing:5px;text-transform:uppercase;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.nmenu{display:flex;gap:36px;list-style:none}
+.nmenu a{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);text-decoration:none;transition:color .3s}
+.nmenu a:hover{color:var(--white)}
+.ncta{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ink);background:var(--teal);padding:10px 22px;text-decoration:none;transition:background .3s}
+.ncta:hover{background:var(--gold)}
+#hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.hvid{position:absolute;inset:0;z-index:0}
+.hvid video{width:100%;height:100%;object-fit:cover}
+.hvid::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,1) 0%,rgba(10,10,10,.65) 35%,rgba(10,10,10,.15) 70%,rgba(10,10,10,.35) 100%)}
+.hbar{position:absolute;left:0;top:0;bottom:0;width:4px;z-index:2;background:linear-gradient(to bottom,transparent,var(--coral) 25%,var(--gold) 50%,var(--teal) 75%,transparent)}
+.fstrip{position:absolute;right:0;top:0;bottom:0;width:36px;z-index:2;display:flex;flex-direction:column;opacity:.12}
+.fh{flex:1;border-top:2px solid var(--smoke);display:flex;align-items:center;justify-content:center}
+.fh::before{content:'';width:8px;height:8px;border-radius:2px;border:1px solid var(--smoke)}
+.hcon{position:relative;z-index:2;padding:0 52px 80px;max-width:900px}
+.htag{font-size:10px;letter-spacing:7px;text-transform:uppercase;color:var(--teal);margin-bottom:24px;display:flex;align-items:center;gap:14px;animation:fu .8s .2s both}
+.htag::before{content:'';width:36px;height:1px;background:var(--teal)}
+h1{font-family:'Playfair Display',serif;font-size:clamp(56px,9vw,130px);line-height:.9;color:var(--white);margin-bottom:28px}
+.hl{overflow:hidden;display:block}
+.hl span{display:block;animation:su 1.1s cubic-bezier(.16,1,.3,1) both}
+.hl:nth-child(1) span{animation-delay:.1s}
+.hl:nth-child(2) span{animation-delay:.22s}
+.hl:nth-child(3) span{animation-delay:.34s;color:var(--coral);font-style:italic}
+.hsub{font-size:15px;line-height:1.7;color:var(--smoke);max-width:460px;opacity:.8;animation:fu .8s .5s both}
+.hfoot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:52px;animation:fu .8s .65s both}
+.htline{font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--dim)}
+.htline b{color:var(--smoke)}
+.scrl{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--dim)}
+.sline{width:48px;height:1px;background:var(--dim);overflow:hidden;position:relative}
+.sline::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--teal);animation:sl 2.2s ease-in-out infinite}
+@keyframes sl{from{left:-100%}to{left:100%}}
+@keyframes su{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.mq{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:13px 0;background:var(--ink2)}
+.mqi{display:flex;width:max-content;animation:mqa 24s linear infinite}
+.mqi span{white-space:nowrap;padding:0 44px;font-family:'Syne',sans-serif;font-weight:700;font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--dim)}
+.mqi b{color:var(--teal);margin:0 6px}
+@keyframes mqa{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sec{padding:120px 52px}
+.ey{font-size:10px;letter-spacing:6px;text-transform:uppercase;color:var(--dim);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.ey::before{content:'';width:26px;height:1px;background:currentColor}
+.st{font-family:'Playfair Display',serif;font-size:clamp(42px,6.5vw,80px);line-height:.95;color:var(--white)}
+.st em{font-style:italic}
+#reel{background:var(--ink);overflow:hidden;padding:0}
+.reel-hdr{padding:80px 52px 48px}
+.reel-hdr .ey{color:var(--coral)}
+.reel-hdr .ey::before{background:var(--coral)}
+.reel-hdr .st em{color:var(--coral)}
+.cw{position:relative}
+.cto{overflow:hidden;cursor:grab;user-select:none}
+.cto:active{cursor:grabbing}
+.ct{display:flex;gap:3px;transition:transform .6s cubic-bezier(.16,1,.3,1);will-change:transform}
+.cs2{flex:0 0 auto;position:relative;overflow:hidden}
+.cs2 img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.cs2:hover img{transform:scale(1.05)}
+.sov{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.88) 0%,transparent 55%);opacity:0;transition:opacity .4s}
+.cs2:hover .sov{opacity:1}
+.slb{position:absolute;bottom:20px;left:20px;right:20px;z-index:2;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.cs2:hover .slb{opacity:1;transform:translateY(0)}
+.slt{font-family:'Syne',sans-serif;font-weight:800;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--white)}
+.sls{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-top:4px}
+.cctl{display:flex;gap:12px;padding:22px 52px 72px;justify-content:flex-end;align-items:center}
+.ccb{width:48px;height:48px;border:1px solid var(--border);background:none;color:var(--smoke);font-size:18px;display:flex;align-items:center;justify-content:center;cursor:none;transition:border-color .3s,color .3s,background .3s}
+.ccb:hover{border-color:var(--teal);color:var(--teal)}
+.ccd{display:flex;gap:8px;align-items:center;margin-right:auto}
+.ccdot{width:6px;height:6px;border-radius:50%;background:var(--dim);transition:background .3s,transform .3s;cursor:none}
+.ccdot.active{background:var(--teal);transform:scale(1.5)}
+#films{background:var(--ink2);border-top:1px solid var(--border);padding:0}
+.fhdr{display:flex;justify-content:space-between;align-items:flex-end;padding:100px 52px 52px}
+.fhdr .ey{color:var(--gold)}
+.fhdr .ey::before{background:var(--gold)}
+.fhdr .st em{color:var(--gold)}
+.fcnt{font-family:'Playfair Display',serif;font-size:72px;color:rgba(255,255,255,.04);line-height:1}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.fc{position:relative;overflow:hidden;aspect-ratio:16/10;cursor:none}
+.fc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.fc:hover img{transform:scale(1.06)}
+.fc::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.95) 0%,rgba(10,10,10,.3) 55%,transparent 100%);z-index:1}
+.fb{position:absolute;bottom:0;left:0;right:0;padding:36px 40px;z-index:2}
+.fyr{font-size:10px;letter-spacing:5px;text-transform:uppercase;margin-bottom:8px}
+.fa .fyr{color:var(--coral)}
+.fbx .fyr{color:var(--gold)}
+.fn{font-family:'Playfair Display',serif;font-size:clamp(22px,2.8vw,38px);line-height:1.05;color:var(--white);margin-bottom:10px}
+.fn em{font-style:italic}
+.fd{font-size:12px;line-height:1.7;color:var(--smoke);max-width:340px;margin-bottom:24px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s}
+.fc:hover .fd{opacity:1;transform:translateY(0)}
+.fbt{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:4px;text-transform:uppercase;text-decoration:none;transition:gap .3s}
+.fa .fbt{color:var(--coral)}
+.fbx .fbt{color:var(--gold)}
+.fbt:hover{gap:20px}
+.fba2{width:42px;height:42px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:14px;transition:background .3s,color .3s;flex-shrink:0}
+.fa .fbt:hover .fba2{background:var(--coral);color:var(--ink)}
+.fbx .fbt:hover .fba2{background:var(--gold);color:var(--ink)}
+#lowish{background:var(--ink);border-top:1px solid var(--border)}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.lv{position:relative}
+.lm{width:100%;display:block;border:1px solid var(--border)}
+.lf{position:absolute;width:42%;border:2px solid var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.lf.one{bottom:-28px;right:-20px}
+.lf.two{top:-20px;right:-12px;width:30%}
+.li .ey{color:var(--coral)}
+.li .ey::before{background:var(--coral)}
+.li .st{margin-bottom:20px}
+.li .st em{color:var(--coral)}
+.ltx{font-size:15px;line-height:1.85;color:var(--dim);margin-bottom:36px;max-width:460px}
+.lch{display:flex;gap:3px;margin-bottom:36px}
+.lct{flex:1;aspect-ratio:9/13;overflow:hidden;position:relative}
+.lct img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.lct:hover img{transform:scale(1.08)}
+.lct::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85),transparent 55%)}
+.lcn{position:absolute;bottom:8px;left:8px;right:8px;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--white);z-index:1}
+#tax{background:var(--ink2);border-top:1px solid var(--border)}
+.txl{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.txp img{width:100%;display:block;border:1px solid var(--border)}
+.txi .ey{color:var(--gold)}
+.txi .ey::before{background:var(--gold)}
+.txi .st{margin-bottom:20px}
+.txi .st em{color:var(--gold)}
+.txd{font-size:15px;line-height:1.85;color:var(--dim);margin-bottom:32px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.pill{font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:7px 16px;border:1px solid var(--border);color:var(--dim);transition:all .3s}
+.pill:hover{border-color:var(--teal);color:var(--teal)}
+.calc{background:var(--ink);border:1px solid var(--border)}
+.ctop{height:3px;background:linear-gradient(90deg,var(--gold),var(--coral))}
+.cbdy{padding:36px 32px}
+.ched{font-family:'Syne',sans-serif;font-weight:700;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:26px}
+.cf{margin-bottom:15px}
+.cl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:7px}
+.ci,.csel{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--white);padding:13px 15px;font-family:'Barlow',sans-serif;font-size:15px;outline:none;transition:border-color .3s;-webkit-appearance:none}
+.ci:focus,.csel:focus{border-color:var(--gold)}
+.ci::placeholder{color:var(--dim)}
+.csel option{background:#181818}
+.cbtn{width:100%;margin-top:6px;padding:15px;background:linear-gradient(135deg,var(--gold),var(--coral));border:none;color:var(--ink);font-family:'Syne',sans-serif;font-weight:800;font-size:11px;letter-spacing:5px;text-transform:uppercase;cursor:none;transition:opacity .3s}
+.cbtn:hover{opacity:.85}
+.cres{margin-top:20px;padding-top:20px;border-top:1px solid var(--border);display:none}
+.cres.show{display:block}
+.crow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:13px}
+.crow .l{color:var(--dim)}.crow .v{color:var(--white)}
+.crow.net{margin-top:6px;border-bottom:none}
+.crow.net .l{color:var(--white);font-weight:600}.crow.net .v{color:var(--gold);font-size:20px;font-weight:600}
+#work{background:var(--ink);border-top:1px solid var(--border);padding:100px 52px}
+.whdr{margin-bottom:48px}
+.whdr .ey{color:var(--teal)}
+.whdr .ey::before{background:var(--teal)}
+.whdr .st em{color:var(--teal)}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.wi{position:relative;overflow:hidden;aspect-ratio:3/4}
+.wi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.wi:hover img{transform:scale(1.07)}
+.wi::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.9) 0%,transparent 60%);z-index:1;opacity:0;transition:opacity .4s}
+.wi:hover::before{opacity:1}
+.wlb{position:absolute;bottom:14px;left:14px;right:14px;z-index:2;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.wi:hover .wlb{opacity:1;transform:translateY(0)}
+.wlt2{font-family:'Syne',sans-serif;font-weight:800;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--white)}
+.wls2{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-top:3px}
+#arch{background:var(--ink2);border-top:1px solid var(--border)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:start}
+.af2{position:relative;max-width:420px}
+.af2 img{width:100%;display:block;border:1px solid var(--border)}
+.abg{position:absolute;bottom:-18px;right:-18px;background:var(--ink);border:1px solid var(--border);padding:16px 22px}
+.abg::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold)}
+.abl{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:4px}
+.abv{font-family:'Syne',sans-serif;font-weight:800;font-size:12px;color:var(--white)}
+.ac .ey{color:var(--magenta)}
+.ac .ey::before{background:var(--magenta)}
+.ac .st{margin-bottom:24px}
+.ac .st em{color:var(--magenta)}
+.abio{font-size:15px;line-height:1.85;color:var(--dim);margin-bottom:44px}
+.sts{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:44px}
+.stt{background:var(--ink);padding:22px 18px;border-top:2px solid}
+.stt:nth-child(1){border-color:var(--coral)}
+.stt:nth-child(2){border-color:var(--teal)}
+.stt:nth-child(3){border-color:var(--gold)}
+.stt:nth-child(4){border-color:var(--magenta)}
+.sn{font-family:'Playfair Display',serif;font-size:36px;color:var(--white);display:block;line-height:1;margin-bottom:5px}
+.sl3{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+.wab{display:inline-flex;align-items:center;gap:14px;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--ink);background:var(--green);padding:18px 34px;text-decoration:none;transition:background .3s,gap .3s}
+.wab:hover{background:var(--teal);gap:22px}
+#contact{background:var(--ink);border-top:1px solid var(--border)}
+.cog{display:grid;grid-template-columns:1fr 1fr;gap:100px}
+.coi .ey{color:var(--gold)}
+.coi .ey::before{background:var(--gold)}
+.cot{font-family:'Playfair Display',serif;font-size:clamp(40px,5vw,68px);line-height:.95;color:var(--white);margin-bottom:24px}
+.cot em{font-style:italic;color:var(--coral)}
+.cod{font-size:14px;line-height:2;color:var(--dim);margin-bottom:36px}
+.cod a{color:var(--teal);text-decoration:none;transition:color .2s}
+.cod a:hover{color:var(--white)}
+.cls2{display:flex;gap:24px;flex-wrap:wrap}
+.cl2{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--dim);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .3s}
+.cl2::before{content:'↗'}
+.cl2:hover{color:var(--white)}
+.cof{display:flex;flex-direction:column}
+.fg{margin-bottom:2px}
+.fi,.fta{width:100%;background:var(--ink2);border:1px solid var(--border);color:var(--white);padding:17px 20px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:300;outline:none;resize:none;transition:border-color .3s}
+.fi::placeholder,.fta::placeholder{color:var(--dim)}
+.fi:focus,.fta:focus{border-color:var(--teal)}
+.fta{height:120px}
+.fsub{padding:17px;background:var(--white);border:none;color:var(--ink);font-family:'Syne',sans-serif;font-weight:800;font-size:11px;letter-spacing:5px;text-transform:uppercase;cursor:none;transition:background .3s;margin-top:2px}
+.fsub:hover{background:var(--teal)}
+.cstrip{height:3px;background:linear-gradient(90deg,var(--coral),var(--gold),var(--teal),var(--green),var(--magenta))}
+footer{border-top:1px solid var(--border);padding:40px 52px;display:flex;justify-content:space-between;align-items:center;background:var(--ink2)}
+.flog{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--dim)}
+.flog em{color:var(--teal);font-style:normal}
+.fcp{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);opacity:.4}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media(max-width:900px){
+  nav{padding:20px 24px}.nmenu{display:none}
+  .sec,#work,#arch,#contact{padding:70px 24px}
+  .hcon{padding:0 24px 60px}
+  .fgrid,.lg,.txl,.ag,.cog{grid-template-columns:1fr;gap:40px}
+  .wgrid{grid-template-columns:1fr 1fr}
+  .fhdr{flex-direction:column;align-items:flex-start;gap:10px;padding:70px 24px 40px}
+  footer{flex-direction:column;gap:14px;text-align:center}
+  .fstrip,.hbar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="noise"></div>
+<div id="cur"></div>
+<div id="ring"></div>
+
+<nav>
+  <a href="#" class="nlogo"><span class="dot"></span>NEbody Studios</a>
+  <ul class="nmenu">
+    <li><a href="#reel">Work</a></li>
+    <li><a href="#films">Films</a></li>
+    <li><a href="#lowish">L.O.W.I.S.H</a></li>
+    <li><a href="#tax">Tax Tamer</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/18687192251" class="ncta" target="_blank">WhatsApp</a>
+</nav>
+
+<section id="hero">
+  <div class="hvid">
+    <video autoplay muted loop playsinline>
+      <source src="hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hbar"></div>
+  <div class="fstrip">
+    <div class="fh"></div><div class="fh"></div><div class="fh"></div>
+    <div class="fh"></div><div class="fh"></div><div class="fh"></div>
+    <div class="fh"></div><div class="fh"></div><div class="fh"></div>
+  </div>
+  <div class="hcon">
+    <div class="htag">Trinidad &amp; Tobago · Est. 1997</div>
+    <h1>
+      <span class="hl"><span>NEbody</span></span>
+      <span class="hl"><span>Studios</span></span>
+      <span class="hl"><span>Awakening.</span></span>
+    </h1>
+    <p class="hsub">Film. Design. Technology. A Caribbean creative powerhouse building stories and tools that empower the West Indies.</p>
+    <div class="hfoot">
+      <div class="htline"><b>Create.</b> Inspire. <b>Empower.</b></div>
+      <div class="scrl"><div class="sline"></div>Scroll</div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true">
+  <div class="mqi">
+    <span>L.O.W.I.S.H <b>·</b></span><span>Family Mafia <b>·</b></span><span>Tax Tamer <b>·</b></span><span>The Panman <b>·</b></span><span>Sweet Fuh So <b>·</b></span><span>Trinidad &amp; Tobago <b>·</b></span><span>Create · Inspire · Empower <b>·</b></span><span>NEbody Studios <b>·</b></span>
+    <span>L.O.W.I.S.H <b>·</b></span><span>Family Mafia <b>·</b></span><span>Tax Tamer <b>·</b></span><span>The Panman <b>·</b></span><span>Sweet Fuh So <b>·</b></span><span>Trinidad &amp; Tobago <b>·</b></span><span>Create · Inspire · Empower <b>·</b></span><span>NEbody Studios <b>·</b></span>
+  </div>
+</div>
+
+<!-- CAROUSEL -->
+<section id="reel">
+  <div class="reel-hdr rv">
+    <div class="ey">The Portfolio</div>
+    <h2 class="st">All <em>Work</em></h2>
+  </div>
+  <div class="cw">
+    <div class="cto" id="cto">
+      <div class="ct" id="ct">
+        <div class="cs2" style="width:38vw;height:64vh"><img src="img4.png" alt="LOWISH Poster"><div class="sov"></div><div class="slb"><div class="slt">L.O.W.I.S.H</div><div class="sls">League of West Indian Super Heroes</div></div></div>
+        <div class="cs2" style="width:26vw;height:64vh"><img src="img5.png" alt="Striker" style="object-position:top"><div class="sov"></div><div class="slb"><div class="slt">Striker</div><div class="sls">L.O.W.I.S.H Universe</div></div></div>
+        <div class="cs2" style="width:26vw;height:64vh"><img src="img6.png" alt="The Risen"><div class="sov"></div><div class="slb"><div class="slt">The Risen</div><div class="sls">L.O.W.I.S.H Universe</div></div></div>
+        <div class="cs2" style="width:26vw;height:64vh"><img src="img7.png" alt="La Rouge"><div class="sov"></div><div class="slb"><div class="slt">La Rouge</div><div class="sls">L.O.W.I.S.H Universe</div></div></div>
+        <div class="cs2" style="width:38vw;height:64vh"><img src="img8.png" alt="Tax Tamer"><div class="sov"></div><div class="slb"><div class="slt">Tax Tamer</div><div class="sls">T&T Financial Tool · BETA</div></div></div>
+        <div class="cs2" style="width:38vw;height:64vh"><img src="img9.png" alt="Family Mafia" style="object-position:top"><div class="sov"></div><div class="slb"><div class="slt">Family Mafia</div><div class="sls">A Tribute · Drama Series</div></div></div>
+        <div class="cs2" style="width:26vw;height:64vh"><img src="img10.png" alt="Family Mafia 2" style="object-position:top"><div class="sov"></div><div class="slb"><div class="slt">The Don</div><div class="sls">Family Mafia · Character</div></div></div>
+        <div class="cs2" style="width:26vw;height:64vh"><img src="img11.png" alt="Family Mafia 3"><div class="sov"></div><div class="slb"><div class="slt">The Reckoning</div><div class="sls">Family Mafia Series</div></div></div>
+        <div class="cs2" style="width:26vw;height:64vh"><img src="img1.jpg" alt="Armored Art"><div class="sov"></div><div class="slb"><div class="slt">Steel &amp; Fire</div><div class="sls">Character Design</div></div></div>
+        <div class="cs2" style="width:26vw;height:64vh"><img src="img14.png" alt="Pop Art"><div class="sov"></div><div class="slb"><div class="slt">Pop Art Portrait</div><div class="sls">Motion Design</div></div></div>
+        <div class="cs2" style="width:26vw;height:64vh"><img src="img13.png" alt="Wire Finesse"><div class="sov"></div><div class="slb"><div class="slt">Wire Finesse</div><div class="sls">Client Brand Design</div></div></div>
+        <div class="cs2" style="width:26vw;height:64vh"><img src="img12.jpg" alt="Blue Jeans"><div class="sov"></div><div class="slb"><div class="slt">Blue Jeans Edition</div><div class="sls">Event Flyer</div></div></div>
+      </div>
+    </div>
+    <div class="cctl">
+      <div class="ccd" id="dots"></div>
+      <button class="ccb" id="prev">←</button>
+      <button class="ccb" id="next">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- FILMS -->
+<section id="films">
+  <div class="fhdr rv">
+    <div><div class="ey">The Legacy</div><h2 class="st">Feature <em>Films</em></h2></div>
+    <div class="fcnt">03</div>
+  </div>
+  <div class="fgrid rv">
+    <div class="fc fa">
+      <img src="img2.jpg" alt="Family Mafia A Tribute">
+      <div class="fb">
+        <div class="fyr">Drama Series · Trinidad</div>
+        <h3 class="fn">Family <em>Mafia</em><br>A Tribute</h3>
+        <p class="fd">A gripping dramatic series exploring loyalty, power and betrayal in the heart of Trinidad. Cinematic storytelling at its finest.</p>
+        <a href="https://youtube.com/@nebodystudios" target="_blank" class="fbt"><div class="fba2">▶</div><span>Watch Now</span></a>
+      </div>
+    </div>
+    <div class="fc fbx">
+      <img src="img3.jpg" alt="NEbody Film">
+      <div class="fb">
+        <div class="fyr">1997 / 2023 · Trinidad &amp; Tobago</div>
+        <h3 class="fn">The <em>Panman</em> &amp;<br>Sweet Fuh So</h3>
+        <p class="fd">From the steelpan origins of The Panman in 1997 to the triumphant return of Sweet Fuh So — 26 years of Caribbean narrative excellence.</p>
+        <a href="https://youtube.com/@nebodystudios" target="_blank" class="fbt"><div class="fba2">▶</div><span>Watch Now</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOWISH -->
+<section id="lowish" class="sec rv">
+  <div class="lg">
+    <div class="lv rv">
+      <img src="img4.png" alt="LOWISH Poster" class="lm">
+      <img src="img6.png" alt="The Risen" class="lf one">
+      <img src="img7.png" alt="La Rouge" class="lf two">
+    </div>
+    <div class="li rv d2">
+      <div class="ey">Coming Soon</div>
+      <h2 class="st">L.O.W.I.S.H<br><em>Universe</em></h2>
+      <p class="ltx">League of West Indian Super Heroes — the Caribbean's first cinematic superhero universe. Born from Trinidad's soil. The Caribbean's Finest… Rising.</p>
+      <div class="lch">
+        <div class="lct"><img src="img6.png" alt="The Risen"><div class="lcn">The Risen</div></div>
+        <div class="lct"><img src="img5.png" alt="Striker" style="object-position:top"><div class="lcn">Striker</div></div>
+        <div class="lct"><img src="img7.png" alt="La Rouge"><div class="lcn">La Rouge</div></div>
+        <div class="lct"><img src="img1.jpg" alt="Armored"><div class="lcn">The Warrior</div></div>
+      </div>
+      <a href="https://youtube.com/@nebodystudios" target="_blank" class="wab" style="background:var(--coral)">
+        <span style="font-size:18px">▶</span>Follow the Universe
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TAX TAMER -->
+<section id="tax" class="sec">
+  <div class="txl">
+    <div class="txp rv">
+      <img src="img8.png" alt="Trinbago Tax Tamer">
+    </div>
+    <div class="txi rv d2">
+      <div class="ey">The Utility</div>
+      <h2 class="st">Trinbago<br><em>Tax Tamer</em></h2>
+      <p class="txd">T&T Small Biz Tax made SIMPLE. NIS, Health Surcharge and PAYE — all automated with official 2024 rates. First 50 beta testers FREE.</p>
+      <div class="pills">
+        <span class="pill">NIS 3.15%</span><span class="pill">Health Surcharge</span>
+        <span class="pill">PAYE Tax</span><span class="pill">2024 T&T Rates</span>
+      </div>
+      <div class="calc">
+        <div class="ctop"></div>
+        <div class="cbdy">
+          <div class="ched">Calculate Your Deductions</div>
+          <div class="cf"><label class="cl">Monthly Gross Income (TTD)</label><input type="number" class="ci" id="g" placeholder="e.g. 10,000" min="0"></div>
+          <div class="cf"><label class="cl">Pay Frequency</label><select class="csel" id="pf"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="fortnightly">Fortnightly</option></select></div>
+          <button class="cbtn" onclick="calc()">Calculate Now</button>
+          <div class="cres" id="res">
+            <div class="crow"><span class="l">Gross Income</span><span class="v" id="rg">—</span></div>
+            <div class="crow"><span class="l">NIS (3.15%)</span><span class="v" id="rn">—</span></div>
+            <div class="crow"><span class="l">Health Surcharge</span><span class="v" id="rh">—</span></div>
+            <div class="crow"><span class="l">PAYE Income Tax</span><span class="v" id="rt">—</span></div>
+            <div class="crow net"><span class="l">Net Take-Home</span><span class="v" id="rnet">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT WORK -->
+<section id="work">
+  <div class="whdr rv"><div class="ey">Client Projects</div><h2 class="st">Design <em>Studio</em></h2></div>
+  <div class="wgrid rv">
+    <div class="wi"><img src="img13.png" alt="Wire Finesse"><div class="wlb"><div class="wlt2">Wire Finesse</div><div class="wls2">Brand Design</div></div></div>
+    <div class="wi"><img src="img12.jpg" alt="Blue Jeans"><div class="wlb"><div class="wlt2">Blue Jeans Edition</div><div class="wls2">Event Flyer</div></div></div>
+    <div class="wi"><img src="img18.png" alt="ID Transport"><div class="wlb"><div class="wlt2">I.D. Transport</div><div class="wls2">Brand Identity</div></div></div>
+    <div class="wi"><img src="img11.png" alt="Abiraj"><div class="wlb"><div class="wlt2">Abiraj Natural</div><div class="wls2">Event Promo</div></div></div>
+  </div>
+</section>
+
+<!-- ARCHITECT -->
+<section id="arch" class="sec">
+  <div class="ag">
+    <div class="af2 rv">
+      <img src="img14.png" alt="Nigel Evelyn">
+      <div class="abg"><span class="abl">Google Certified</span><span class="abv">Digital Marketing</span></div>
+    </div>
+    <div class="ac rv d2">
+      <div class="ey">The Architect</div>
+      <h2 class="st">Nigel<br><em>Evelyn</em></h2>
+      <p class="abio">Filmmaker. Developer. Trinidadian. Director of The Panman (1997), Sweet Fuh So (2023), Family Mafia, and creator of the L.O.W.I.S.H superhero universe. When 2020 shut the world down, Nigel pivoted — becoming Google Certified and building the Trinbago Tax Tamer. Resilience is the brand.</p>
+      <div class="sts">
+        <div class="stt"><span class="sn">26+</span><span class="sl3">Years Creating</span></div>
+        <div class="stt"><span class="sn">4+</span><span class="sl3">Feature Projects</span></div>
+        <div class="stt"><span class="sn">2020</span><span class="sl3">The Pivot Year</span></div>
+        <div class="stt"><span class="sn">T&T</span><span class="sl3">Trinidad Born</span></div>
+      </div>
+      <a href="https://wa.me/18687192251" class="wab" target="_blank"><span style="font-size:20px">📲</span>Connect on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <div class="cog">
+    <div class="coi rv">
+      <div class="ey">Get In Touch</div>
+      <h2 class="cot">Let's <em>Build</em><br>Together.</h2>
+      <p class="cod">Based in Trinidad &amp; Tobago.<br>Film · Design · Technology<br>Open to collaborations &amp; commissions.<br><br>
+        <a href="mailto:nebodystudios@gmail.com">nebodystudios@gmail.com</a><br>
+        <a href="https://wa.me/18687192251" target="_blank">+1-868-719-2251</a><br>
+        <a href="https://youtube.com/@nebodystudios" target="_blank">@nebodystudios</a>
+      </p>
+      <div class="cls2">
+        <a href="https://youtube.com/@nebodystudios" class="cl2" target="_blank">YouTube</a>
+        <a href="https://wa.me/18687192251" class="cl2" target="_blank">WhatsApp</a>
+        <a href="mailto:nebodystudios@gmail.com" class="cl2">Email</a>
+      </div>
+    </div>
+    <form class="cof rv d2" onsubmit="sub(event)">
+      <div class="fg"><input type="text" class="fi" placeholder="Your Name" required></div>
+      <div class="fg"><input type="email" class="fi" placeholder="Email Address" required></div>
+      <div class="fg"><input type="text" class="fi" placeholder="Subject — Film / Design / Tax Tamer / Other"></div>
+      <div class="fg"><textarea class="fta" placeholder="Tell us about your project..."></textarea></div>
+      <button type="submit" class="fsub" id="sb">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<div class="cstrip"></div>
+<footer>
+  <div class="flog"><em>NE</em>body Studios</div>
+  <div class="fcp">© 2025 NEbody Studios · Trinidad &amp; Tobago · nebodystudios.com</div>
+</footer>
+
+<script>
+const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function a(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('a,button,.fc,.cs2,.wi').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('cg'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('cg'));
+});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+// CAROUSEL
+const track=document.getElementById('ct'),slides=[...track.querySelectorAll('.cs2')],dotsC=document.getElementById('dots');
+let ci=0,isDrag=false,sx=0,st2=0,curT=0;
+slides.forEach((_,i)=>{const d=document.createElement('div');d.className='ccdot'+(i===0?' active':'');d.onclick=()=>goTo(i);dotsC.appendChild(d)});
+function maxT(){let w=0;slides.forEach(s=>w+=s.offsetWidth+3);return Math.max(0,w-track.parentElement.offsetWidth)}
+function goTo(i){ci=Math.max(0,Math.min(i,slides.length-1));let x=0;for(let j=0;j<ci;j++)x+=slides[j].offsetWidth+3;x=Math.min(x,maxT());curT=-x;track.style.transform='translateX('+curT+'px)';document.querySelectorAll('.ccdot').forEach((d,j)=>d.classList.toggle('active',j===ci))}
+document.getElementById('next').onclick=()=>goTo(ci+1);
+document.getElementById('prev').onclick=()=>goTo(ci-1);
+const outer=document.getElementById('cto');
+outer.addEventListener('mousedown',e=>{isDrag=true;sx=e.clientX;st2=curT;track.style.transition='none'});
+document.addEventListener('mousemove',e=>{if(!isDrag)return;const dx=e.clientX-sx;track.style.transform='translateX('+Math.max(-maxT(),Math.min(0,st2+dx))+'px)'});
+document.addEventListener('mouseup',e=>{if(!isDrag)return;isDrag=false;track.style.transition='transform .6s cubic-bezier(.16,1,.3,1)';const dx=e.clientX-sx;Math.abs(dx)>60?(dx<0?goTo(ci+1):goTo(ci-1)):goTo(ci)});
+outer.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;st2=curT;track.style.transition='none'},{passive:true});
+outer.addEventListener('touchmove',e=>{const dx=e.touches[0].clientX-sx;track.style.transform='translateX('+Math.max(-maxT(),Math.min(0,st2+dx))+'px)'},{passive:true});
+outer.addEventListener('touchend',e=>{track.style.transition='transform .6s cubic-bezier(.16,1,.3,1)';const dx=e.changedTouches[0].clientX-sx;dx<-60?goTo(ci+1):dx>60?goTo(ci-1):goTo(ci)});
+setInterval(()=>{if(!isDrag)goTo(ci===slides.length-1?0:ci+1)},5500);
+// CALC
+function fmt(n){return'TTD '+Math.max(0,n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function calc(){
+  const v=parseFloat(document.getElementById('g').value);
+  if(!v||v<=0){alert('Enter a valid gross income.');return}
+  const pf=document.getElementById('pf').value;
+  let mo=v;if(pf==='weekly')mo=v*52/12;if(pf==='fortnightly')mo=v*26/12;
+  const ann=mo*12,nis=Math.min(mo,13600)*0.0315,wk=mo*12/52,hs=(wk>469.99?8.25:1.80)*52/12;
+  const taxable=Math.max(0,ann-(nis*12)-90000),annTax=taxable<=1e6?taxable*.25:25e4+(taxable-1e6)*.30,moTax=annTax/12;
+  document.getElementById('rg').textContent=fmt(mo);document.getElementById('rn').textContent=fmt(nis);
+  document.getElementById('rh').textContent=fmt(hs);document.getElementById('rt').textContent=fmt(moTax);
+  document.getElementById('rnet').textContent=fmt(mo-nis-hs-moTax);
+  document.getElementById('res').classList.add('show');
+}
+function sub(e){e.preventDefault();const b=document.getElementById('sb');b.textContent='Sent ✓';b.style.background='var(--teal)';setTimeout(()=>{b.textContent='Send Message';b.style.background='';e.target.reset()},3000)}
+</script>
+</body>
+</html>
